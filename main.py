@@ -7,15 +7,22 @@ def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
+    
     pygame.init()
+    clock = pygame.time.Clock()                     # hooks into the pygame clock
+    dt = 0.0                                        # 'dt' for delta time.. aka the amount of time passed since last frame drawn
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    
     while True:
-        log_state()
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                return
-        screen.fill("Black")
-        pygame.display.flip()
+        log_state()                                 # activates the BootDev logger
+        for event in pygame.event.get():            # starts the event queue
+            if event.type == pygame.QUIT:           # handles what happens if user closes the pygame window
+                return                              # aka: close program / stop drawing screen
+        
+        screen.fill("Black")                        # set screen background to black
+        pygame.display.flip()                       # refresh the screen... aka draw the next frame. 
+        dt = clock.tick(60) / 1000                  # .tick returns the amount of time passed since the last time it was called.
+        
 
 
 
