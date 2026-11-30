@@ -1,6 +1,6 @@
 import pygame
 from circleshape import CircleShape
-from constants import PLAYER_RADIUS, LINE_WIDTH
+from constants import PLAYER_RADIUS, LINE_WIDTH, PLAYER_TURN_SPEED
 
 class Player(CircleShape):       # our player's class, inheriting from Circle Shape
 
@@ -21,8 +21,21 @@ class Player(CircleShape):       # our player's class, inheriting from Circle Sh
         b = self.position - forward * self.radius - right
         c = self.position - forward * self.radius + right
         return [a, b, c]
+
+    def update(self, dt: float) -> None:
+        keys = pygame.key.get_pressed()
+
+        if keys[pygame.K_a]:
+            self.rotate(0 - dt)     # GB: rotate left using the delta time. `0 - dt` to make dt negative
+        if keys[pygame.K_d]:
+            self.rotate(dt)         # GB: ditto, but for right
     # end provided code
     # -----
 
     def draw(self, screen) -> None:
-            pygame.draw.polygon(screen, "white", self.triangle(), LINE_WIDTH)  # See: https://www.pygame.org/docs/ref/draw.html#pygame.draw.polygon
+        pygame.draw.polygon(screen, "white", self.triangle(), LINE_WIDTH)  # See: https://www.pygame.org/docs/ref/draw.html#pygame.draw.polygon
+
+    def rotate(self, dt) -> None:     # dt aka Delta Time
+        self.rotation += PLAYER_TURN_SPEED * dt
+
+
