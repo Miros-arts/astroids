@@ -1,6 +1,6 @@
 import pygame
 from circleshape import CircleShape
-from constants import PLAYER_RADIUS, LINE_WIDTH, PLAYER_TURN_SPEED
+from constants import PLAYER_RADIUS, LINE_WIDTH, PLAYER_TURN_SPEED, PLAYER_SPEED
 
 class Player(CircleShape):       # our player's class, inheriting from Circle Shape
 
@@ -29,6 +29,10 @@ class Player(CircleShape):       # our player's class, inheriting from Circle Sh
             self.rotate(0 - dt)     # GB: rotate left using the delta time. `0 - dt` to make dt negative
         if keys[pygame.K_d]:
             self.rotate(dt)         # GB: ditto, but for right
+        if keys[pygame.K_s]:
+            self.move(0 - dt)       # GB: move backwards
+        if keys[pygame.K_w]:
+            self.move(dt)           # GB: and forward
     # end provided code
     # -----
 
@@ -38,4 +42,18 @@ class Player(CircleShape):       # our player's class, inheriting from Circle Sh
     def rotate(self, dt) -> None:     # dt aka Delta Time
         self.rotation += PLAYER_TURN_SPEED * dt
 
-
+    def move(self, dt) -> None:
+        # -----
+        # ### provided code
+        # This modifies the player's position using the following math:
+        # 1) Start with a unit vector pointing straight down from (0, 0) to (0, 1). 
+        #    - Pygame's screen coordinates reverse the usual Cartesian y direction. Positive y offsets move down, and negative ones move up.
+        # 2) Rotate that vector by the player's rotation, so it's pointing in the same direction as the player.
+        # 3) Import the PLAYER_SPEED constant and multiply the vector by PLAYER_SPEED * dt so that the vector is the length the player should move during this frame.
+        # 4) Add the vector to the player's position to move them.
+        unit_vector = pygame.Vector2(0, 1)
+        rotated_vector = unit_vector.rotate(self.rotation)
+        rotated_with_speed_vector = rotated_vector * PLAYER_SPEED * dt
+        self.position += rotated_with_speed_vector
+        ### end provided code
+        # -----
