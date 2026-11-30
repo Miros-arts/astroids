@@ -14,12 +14,16 @@ def main():
     # game initialization
 
     pygame.init()
-    clock = pygame.time.Clock()                     # hooks into the pygame clock
-    dt: float = 0.0                                        # 'dt' for delta time.. aka the amount of time passed since last frame drawn
+    clock = pygame.time.Clock()                                         # hooks into the pygame clock
+    dt: float = 0.0                                                     # 'dt' for delta time.. aka the amount of time passed since last frame drawn
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))     # create the screen
-    player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)         # Create the player sprite at the middle of the screen
     
-         
+    updatable = pygame.sprite.Group()                                   # Create an empty group for updatable sprites - aka, sprites that aren't nessisarily on screen
+    drawable = pygame.sprite.Group()                                    # Create an empty group for drawable sprites - ones that ARE on screen
+    Player.containers = (updatable, drawable)                           # Adds all future instances of a Player to those groups. Container is defined in CircleShape
+    
+    player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)                    # Create the player sprite at the middle of the screen
+             
     # ---
     # game loop
 
@@ -33,8 +37,11 @@ def main():
            
         screen.fill("Black")                        # set screen background to black. This needs to be in the game loop to "refresh" the black screen and erase old sprites.
         dt = clock.tick(60) / 1000                  # .tick returns the amount of time passed since the last time it was called.
-        player.update(dt)                           # updates the player location
-        player.draw(screen)                         # draw the player sprite at the location set on it's rotation/movement
+        updatable.update(dt)                        # updates the location of all sprites in the updatable group
+        
+        for sprite in drawable:                     # loop over the sprites in the drawable group 
+            sprite.draw(screen)                     # draw the sprites at the location set on its rotation/movement
+        
         pygame.display.flip()                       # refresh the screen... aka draw current frame. This should end the loop.
 
 
