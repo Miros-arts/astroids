@@ -44,16 +44,21 @@ def main():
             if event.type == pygame.QUIT:           # handles what happens if user closes the pygame window
                 return                              # aka: close program / stop drawing screen
         
-           
         screen.fill("Black")                        # set screen background to black. This needs to be in the game loop to "refresh" the black screen and erase old sprites.
         dt = clock.tick(60) / 1000                  # .tick returns the amount of time passed since the last time it was called.
         updatable.update(dt)                        # updates the location of all sprites in the updatable group
 
         for rock in asteroids:                      # iterate over all the astroids
-            if rock.collides_with(player):          # determine player collison. if there is a collision
+            if rock.collides_with(player):          # determine player collison. if there is a collision with the player
                 log_event("player_hit")             # log the event
                 print("Game over!")                 # print to console
                 sys.exit()                          # and auto-exit the game
+
+            for shot in shots:                      # while going thru astroids, also iterate over all the shots on screen
+                if rock.collides_with(shot):        # if the shot hits an astroid
+                    log_event("asteroid_shot")       # log it
+                    rock.kill()                     # and kill both
+                    shot.kill()
         
         for sprite in drawable:                     # loop over the sprites in the drawable group 
             sprite.draw(screen)                     # draw the sprites at the location set on its rotation/movement

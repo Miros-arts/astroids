@@ -26,7 +26,7 @@ class Player(CircleShape):       # our player's class, inheriting from Circle Sh
 
     def update(self, dt: float) -> None:
         keys = pygame.key.get_pressed()
-        self.shoot_timer -= dt
+        self.shoot_timer -= dt      # GB: decrease the shot timer by the delta time / change in time
 
         if keys[pygame.K_a]:
             self.rotate(0 - dt)     # GB: rotate left using the delta time. `0 - dt` to make dt negative
@@ -64,9 +64,9 @@ class Player(CircleShape):       # our player's class, inheriting from Circle Sh
         # -----
 
     def shoot(self) -> None:
-        if self.shoot_timer > 0:
+        if self.shoot_timer > 0:                                                    # check the shot cooldown. if it's on cd, return without firing
             return
-        else:
+        else:                                                                       # otherwise, reset the cooldown timer
             self.shoot_timer = PLAYER_SHOOT_COOLDOWN_SECONDS
 
         new_shot = Shot(self.position[0],self.position[1])                          # create a new shot at the player's position
