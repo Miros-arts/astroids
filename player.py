@@ -6,8 +6,9 @@ from constants import *
 class Player(CircleShape):       # our player's class, inheriting from Circle Shape
 
     def __init__(self, x: float, y: float):             # when we call the class, we only need to provide it's location
-        super().__init__(x, y, PLAYER_RADIUS)       # the radius comes from the constant
+        super().__init__(x, y, PLAYER_RADIUS)           # the radius comes from the constant
         self.rotation: float = 0
+        self.shoot_timer: float = 0                     # cooldown between shots firing
 
 
     # -----
@@ -25,6 +26,7 @@ class Player(CircleShape):       # our player's class, inheriting from Circle Sh
 
     def update(self, dt: float) -> None:
         keys = pygame.key.get_pressed()
+        self.shoot_timer -= dt
 
         if keys[pygame.K_a]:
             self.rotate(0 - dt)     # GB: rotate left using the delta time. `0 - dt` to make dt negative
@@ -62,9 +64,15 @@ class Player(CircleShape):       # our player's class, inheriting from Circle Sh
         # -----
 
     def shoot(self) -> None:
+        if self.shoot_timer > 0:
+            return
+        else:
+            self.shoot_timer = PLAYER_SHOOT_COOLDOWN_SECONDS
+
         new_shot = Shot(self.position[0],self.position[1])                          # create a new shot at the player's position
-        shot_vector = pygame.Vector2(0, 1)                                          # start just outside the player "ship"
-        rotated_shot_vector = shot_vector.rotate(self.rotation)                     # match the player's rotation
+
+        shot_vector = pygame.Vector2(0, 1)                                          # Set direction and speed, similar to move(): start with a basic vector
+        rotated_shot_vector = shot_vector.rotate(self.rotation)                     # match the player's rotation so it fires in the direction you are facing
         rotated_with_speed_shot_vector = rotated_shot_vector * PLAYER_SHOOT_SPEED   # add that rotation to the shot speed
         new_shot.velocity += rotated_with_speed_shot_vector                         # set the velocity based on rotation and speed
         
