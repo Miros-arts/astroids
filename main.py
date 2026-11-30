@@ -1,8 +1,9 @@
 import pygame
 from constants import *
 from player import *
+from asteroid import *
+from asteroidfield import AsteroidField
 from logger import log_state
-
 
 
 def main():
@@ -20,9 +21,13 @@ def main():
     
     updatable = pygame.sprite.Group()                                   # Create an empty group for updatable sprites - aka, sprites that aren't nessisarily on screen
     drawable = pygame.sprite.Group()                                    # Create an empty group for drawable sprites - ones that ARE on screen
+    asteroids = pygame.sprite.Group()                                   # empty group for all astroids
     Player.containers = (updatable, drawable)                           # Adds all future instances of a Player to those groups. Container is defined in CircleShape
+    Asteroid.containers = (asteroids, updatable, drawable)              # ditto for astroids
+    AsteroidField.containers = (updatable)
     
     player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)                    # Create the player sprite at the middle of the screen
+    field = AsteroidField()
              
     # ---
     # game loop
