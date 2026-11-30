@@ -56,9 +56,9 @@ def main():
 
             for shot in shots:                      # while going thru astroids, also iterate over all the shots on screen
                 if rock.collides_with(shot):        # if the shot hits an astroid
-                    log_event("asteroid_shot")       # log it
-                    rock.kill()                     # and kill both
-                    shot.kill()
+                    log_event("asteroid_shot")      # log it
+                    rock.split()                     # split the asteroid
+                    shot.kill()                     # and kill the shot
         
         for sprite in drawable:                     # loop over the sprites in the drawable group 
             sprite.draw(screen)                     # draw the sprites at the location set on its rotation/movement

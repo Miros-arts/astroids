@@ -1,6 +1,8 @@
 import pygame
+import random
 from circleshape import CircleShape
 from constants import *
+from logger import log_event
 
 class Asteroid(CircleShape):                                             # The Astroid class! 
 
@@ -11,4 +13,20 @@ class Asteroid(CircleShape):                                             # The A
         pygame.draw.circle(screen, "white", self.position, self.radius, LINE_WIDTH)     # See: https://www.pygame.org/docs/ref/draw.html#pygame.draw.polygon
 
     def update(self, dt: float) -> None:                                # overrides the default. 
-            self.position += (self.velocity * dt)                       # every tick, change the position based on its velocity. Should move in straight line at constant speed.
+        self.position += (self.velocity * dt)                           # every tick, change the position based on its velocity. Should move in straight line at constant speed.
+
+    def split(self) -> None:                                # What happens when an asteroid is shot
+        old_radius = self.radius                            # track how big it currently is
+        self.kill()                                         # remove the sprite
+        if self.radius <= ASTEROID_MIN_RADIUS:              # if it was a small one, we're done!
+            return
+        log_event("asteroid_split")                         # logger hook
+        
+        spawn_angle = random.uniform(20, 50)                                        # get a random angle for the generation of 2 new asteroids
+        spawn_1_vel = pygame.math.Vector2.rotate(self.velocity, spawn_angle)        # create the velocity/angle for the first asteroid
+        spawn_2_vel = pygame.math.Vector2.rotate(self.velocity, 0 - spawn_angle)    # same velocity, negative angle for the second
+        spawn_radius = old_radius - ASTEROID_MIN_RADIUS                             # set the spawn radius
+        spawn_1 = Asteroid(self.position[0], self.position[1], spawn_radius)        # position is the position of the dead asteroid
+        spawn_2 = Asteroid(self.position[0], self.position[1], spawn_radius)        
+        spawn_1.velocity = spawn_1_vel * 1.2                                        # set the velocities, but make them slightly faster
+        spawn_2.velocity = spawn_2_vel * 1.2
