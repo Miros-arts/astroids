@@ -1,6 +1,7 @@
 import pygame
 
-# this code was provided by Boot.Dev
+# -----
+# code provided by boot dev
 
 # Base class for game objects
 class CircleShape(pygame.sprite.Sprite):                        # Custom class that inherits from pygame's Sprite class
@@ -24,3 +25,13 @@ class CircleShape(pygame.sprite.Sprite):                        # Custom class t
     def update(self, dt: float) -> None:
         # must override
         pass
+
+# end of code provided by boot dev
+# -----
+
+    def collides_with(self, other) -> bool:
+        # see: https://www.pygame.org/docs/ref/math.html#pygame.math.Vector2.distance_to
+        # and https://github.com/search?q=pygame.math.Vector2.distance_to+language%3APython&type=Code&l=Python 
+        distance = pygame.math.Vector2.distance_to(self.position,other.position)                    # determine the distance between two objects
+        radius = self.radius + other.radius                                                         # determine the combined radius of each obj
+        return distance <= radius                                                                   # if true, they've collided

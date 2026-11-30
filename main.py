@@ -1,9 +1,10 @@
 import pygame
+import sys
 from constants import *
 from player import *
 from asteroid import *
 from asteroidfield import AsteroidField
-from logger import log_state
+from logger import log_state, log_event
 
 
 def main():
@@ -43,6 +44,12 @@ def main():
         screen.fill("Black")                        # set screen background to black. This needs to be in the game loop to "refresh" the black screen and erase old sprites.
         dt = clock.tick(60) / 1000                  # .tick returns the amount of time passed since the last time it was called.
         updatable.update(dt)                        # updates the location of all sprites in the updatable group
+
+        for rock in asteroids:
+            if rock.collides_with(player):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
         
         for sprite in drawable:                     # loop over the sprites in the drawable group 
             sprite.draw(screen)                     # draw the sprites at the location set on its rotation/movement
