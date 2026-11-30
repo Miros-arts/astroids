@@ -2,8 +2,9 @@ import pygame
 import sys
 from constants import *
 from player import *
-from asteroid import *
+from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from shot import Shot
 from logger import log_state, log_event
 
 
@@ -23,9 +24,12 @@ def main():
     updatable = pygame.sprite.Group()                                   # Create an empty group for updatable sprites - aka, sprites that aren't nessisarily on screen
     drawable = pygame.sprite.Group()                                    # Create an empty group for drawable sprites - ones that ARE on screen
     asteroids = pygame.sprite.Group()                                   # empty group for all astroids
+    shots = pygame.sprite.Group()                                       # " all shots
+
     Player.containers = (updatable, drawable)                           # Adds all future instances of a Player to those groups. Container is defined in CircleShape
-    Asteroid.containers = (asteroids, updatable, drawable)              # ditto for astroids
-    AsteroidField.containers = (updatable)
+    Asteroid.containers = (updatable, drawable, asteroids)              # ditto for astroids
+    AsteroidField.containers = (updatable)                              # ditto field
+    Shot.containers = (updatable, drawable, shots)                      # ditto shots
     
     player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)                    # Create the player sprite at the middle of the screen
     field = AsteroidField()
@@ -45,11 +49,11 @@ def main():
         dt = clock.tick(60) / 1000                  # .tick returns the amount of time passed since the last time it was called.
         updatable.update(dt)                        # updates the location of all sprites in the updatable group
 
-        for rock in asteroids:
-            if rock.collides_with(player):
-                log_event("player_hit")
-                print("Game over!")
-                sys.exit()
+        for rock in asteroids:                      # iterate over all the astroids
+            if rock.collides_with(player):          # determine player collison. if there is a collision
+                log_event("player_hit")             # log the event
+                print("Game over!")                 # print to console
+                sys.exit()                          # and auto-exit the game
         
         for sprite in drawable:                     # loop over the sprites in the drawable group 
             sprite.draw(screen)                     # draw the sprites at the location set on its rotation/movement

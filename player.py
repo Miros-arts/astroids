@@ -1,6 +1,7 @@
 import pygame
 from circleshape import CircleShape
-from constants import PLAYER_RADIUS, LINE_WIDTH, PLAYER_TURN_SPEED, PLAYER_SPEED
+from shot import Shot
+from constants import *
 
 class Player(CircleShape):       # our player's class, inheriting from Circle Shape
 
@@ -33,6 +34,8 @@ class Player(CircleShape):       # our player's class, inheriting from Circle Sh
             self.move(0 - dt)       # GB: move backwards
         if keys[pygame.K_w]:
             self.move(dt)           # GB: and forward
+        if keys[pygame.K_SPACE]:
+            self.shoot()            # GB: shoot the puck!
     # end provided code
     # -----
 
@@ -57,3 +60,11 @@ class Player(CircleShape):       # our player's class, inheriting from Circle Sh
         self.position += rotated_with_speed_vector
         ### end provided code
         # -----
+
+    def shoot(self) -> None:
+        new_shot = Shot(self.position[0],self.position[1])                          # create a new shot at the player's position
+        shot_vector = pygame.Vector2(0, 1)                                          # start just outside the player "ship"
+        rotated_shot_vector = shot_vector.rotate(self.rotation)                     # match the player's rotation
+        rotated_with_speed_shot_vector = rotated_shot_vector * PLAYER_SHOOT_SPEED   # add that rotation to the shot speed
+        new_shot.velocity += rotated_with_speed_shot_vector                         # set the velocity based on rotation and speed
+        
