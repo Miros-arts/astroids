@@ -22,15 +22,15 @@ class Asteroid(CircleShape):                                             # The A
     def update(self, dt: float) -> None:                                # overrides the default. 
         self.position += (self.velocity * dt)                           # every tick, change the position based on its velocity. Should move in straight line at constant speed.
 
-    def split(self, player) -> None:                                # What happens when an asteroid is shot
+    def split(self, player) -> None:                        # What happens when an asteroid is shot
         old_radius = self.radius                            # track how big it currently is
         player.total_score += self.score                    # update the player's score
         self.kill()                                         # remove the sprite
         if self.radius <= ASTEROID_MIN_RADIUS:              # if it was a small one, we're done!
             return
         log_event("asteroid_split")                         # logger hook
-        
-        spawn_angle = random.uniform(20, 50)                                        # get a random angle for the generation of 2 new asteroids
+        # Generate two new astroids
+        spawn_angle = random.uniform(20, 50)                                        # get a random angle for the new asteroids
         spawn_1_vel = pygame.math.Vector2.rotate(self.velocity, spawn_angle)        # create the velocity/angle for the first asteroid
         spawn_2_vel = pygame.math.Vector2.rotate(self.velocity, 0 - spawn_angle)    # same velocity, negative angle for the second
         spawn_radius = old_radius - ASTEROID_MIN_RADIUS                             # set the spawn radius
