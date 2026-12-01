@@ -8,6 +8,13 @@ class Asteroid(CircleShape):                                             # The A
 
     def __init__(self, x: float, y: float, radius: float) -> None:      # sub-class of Circle Shape
         super().__init__(x, y, radius)                                  # unlike player, doesn't rotate, so don't need to add that addition. 
+        if self.radius == ASTEROID_MIN_RADIUS:                          # give each astroid a points value
+            self.score = 100
+        elif self.radius == ASTEROID_MAX_RADIUS:
+            self.score = 25
+        else:
+            self.score = 50
+            
 
     def draw(self, screen) -> None:                                     # overrides the default class draw method
         pygame.draw.circle(screen, "white", self.position, self.radius, LINE_WIDTH)     # See: https://www.pygame.org/docs/ref/draw.html#pygame.draw.polygon
@@ -15,8 +22,9 @@ class Asteroid(CircleShape):                                             # The A
     def update(self, dt: float) -> None:                                # overrides the default. 
         self.position += (self.velocity * dt)                           # every tick, change the position based on its velocity. Should move in straight line at constant speed.
 
-    def split(self) -> None:                                # What happens when an asteroid is shot
+    def split(self, player) -> None:                                # What happens when an asteroid is shot
         old_radius = self.radius                            # track how big it currently is
+        player.total_score += self.score                    # update the player's score
         self.kill()                                         # remove the sprite
         if self.radius <= ASTEROID_MIN_RADIUS:              # if it was a small one, we're done!
             return

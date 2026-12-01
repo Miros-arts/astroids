@@ -9,6 +9,7 @@ class Player(CircleShape):       # our player's class, inheriting from Circle Sh
         super().__init__(x, y, PLAYER_RADIUS)           # the radius comes from the constant
         self.rotation: float = 0
         self.shoot_timer: float = 0                     # cooldown between shots firing
+        self.total_score = 0                            # give player a starting score of 0
 
 
     # -----
@@ -75,4 +76,10 @@ class Player(CircleShape):       # our player's class, inheriting from Circle Sh
         rotated_shot_vector = shot_vector.rotate(self.rotation)                     # match the player's rotation so it fires in the direction you are facing
         rotated_with_speed_shot_vector = rotated_shot_vector * PLAYER_SHOOT_SPEED   # add that rotation to the shot speed
         new_shot.velocity += rotated_with_speed_shot_vector                         # set the velocity based on rotation and speed
+        
+    def display_score(self, screen) -> None:                                        # renders text on the screen to show the player's score
+        font = pygame.font.Font(None, 30)                                           # defines the font. None = default
+        score = font.render(f"Score: {self.total_score}", False, "white", None)     # define the text string and formatting
+        screen.blit(score, (10, 10))                                                # where is the text rendering (the screen variable), and what coords from top-left
+    
         
